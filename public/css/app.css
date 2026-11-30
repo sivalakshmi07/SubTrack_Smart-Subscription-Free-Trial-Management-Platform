@@ -1,0 +1,158 @@
+/* ---------- Logged-in app layout (sidebar + top bar) ---------- */
+
+.app-page {
+  background-color: var(--green-100);
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.app-sidebar {
+  --bs-offcanvas-width: 270px;
+}
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  border-right: 1px solid var(--green-300);
+  padding: 18px 14px;
+}
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 18px;
+}
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--text-dark);
+  font-weight: 500;
+  text-decoration: none;
+}
+.side-link i {
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+.side-link:hover {
+  background: var(--green-100);
+  color: var(--primary-dark);
+}
+.side-link.active {
+  background: var(--green-200);
+  color: var(--primary-dark);
+}
+
+@media (min-width: 992px) {
+  .app-sidebar {
+    flex: 0 0 270px;
+    align-self: stretch;
+  }
+  .sidebar-inner {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+/* Main area */
+.app-main {
+  flex: 1;
+  min-width: 0;
+}
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--green-300);
+  padding: 12px 24px;
+}
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.page-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 0;
+}
+.menu-btn {
+  border: 1px solid var(--green-300);
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--primary-dark);
+}
+.bell-link {
+  position: relative;
+  color: var(--primary-dark);
+  font-size: 1.3rem;
+  text-decoration: none;
+  line-height: 1;
+}
+.bell-badge {
+  position: absolute;
+  top: -6px;
+  right: -9px;
+  background: #c0392b;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 2px 5px;
+}
+.user-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.app-content {
+  padding: 24px;
+}
+
+/* Reusable white card for page content */
+.panel {
+  background: #ffffff;
+  border: 1px solid var(--green-300);
+  border-radius: 14px;
+  padding: 20px;
+}

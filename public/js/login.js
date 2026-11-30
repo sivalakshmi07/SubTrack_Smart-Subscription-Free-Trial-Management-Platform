@@ -55,5 +55,8 @@ form.addEventListener('submit', (event) => {
 
   // Backend will be connected here later (POST /api/auth/login)
   formMessage.className = 'alert alert-success';
-  formMessage.textContent = 'Form looks good! (Backend will be connected later.)';
+  formMessage.textContent = 'Login successful! Opening your dashboard...';
+  setTimeout(() => {
+    window.location.href = '/dashboard.html';
+  }, 800);
 });

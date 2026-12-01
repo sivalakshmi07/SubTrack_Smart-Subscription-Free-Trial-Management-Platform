@@ -24,9 +24,63 @@
 
       <!-- PAGE CONTENT STARTS HERE -->
       <main class="app-content">
-        <div class="panel">
-          <h2 class="h5 mb-2">Welcome to SubTrack</h2>
-          <p class="text-muted mb-0">Your dashboard content will appear here. The sidebar and top bar are the shared layout.</p>
+
+        <!-- Greeting and quick actions -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div>
+            <h2 class="greeting mb-1" id="greeting">Welcome back</h2>
+            <p class="text-muted mb-0">Here is what is happening with your subscriptions.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="/subscription-form.html" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add subscription</a>
+            <a href="/subscription-form.html?trial=1" class="btn btn-outline-primary"><i class="bi bi-hourglass-split me-1"></i>Add free trial</a>
+          </div>
+        </div>
+
+        <!-- Summary cards (filled by dashboard.js) -->
+        <div class="row g-3 mb-4" id="metrics"></div>
+
+        <div class="row g-3">
+
+          <!-- Left column -->
+          <div class="col-lg-7">
+            <div class="panel mb-3">
+              <div class="panel-head">
+                <h3 class="panel-title">Upcoming payments</h3>
+                <a href="/subscriptions.html" class="panel-link">View all</a>
+              </div>
+              <div id="upcoming"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Free trials</h3>
+                <a href="/trials.html" class="panel-link">View all</a>
+              </div>
+              <div id="trials"></div>
+            </div>
+          </div>
+
+          <!-- Right column -->
+          <div class="col-lg-5">
+            <div class="panel mb-3">
+              <div class="panel-head">
+                <h3 class="panel-title">Spending by category</h3>
+                <a href="/analytics.html" class="panel-link">View analytics</a>
+              </div>
+              <div class="chart-box"><canvas id="categoryChart"></canvas></div>
+              <p class="row-sub mt-2 mb-0">Monthly equivalent, in ₹ (INR)</p>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Smart insights</h3>
+                <a href="/insights.html" class="panel-link">View all</a>
+              </div>
+              <div id="insights"></div>
+            </div>
+          </div>
+
         </div>
       </main>
       <!-- PAGE CONTENT ENDS HERE -->
@@ -35,6 +89,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="/js/layout.js"></script>
+  <script src="/js/dashboard.js"></script>
 </body>
 </html>

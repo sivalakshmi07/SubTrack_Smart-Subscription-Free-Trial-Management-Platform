@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add subscription – SubTrack</title>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+</head>
+<body class="app-page" data-page="add" data-title="Add subscription">
+
+  <div class="app-shell">
+
+    <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="sidebar" aria-label="Main menu"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="topbar"></header>
+
+      <!-- PAGE CONTENT STARTS HERE -->
+      <main class="app-content">
+        <div class="panel form-panel">
+
+          <div id="formMessage" class="alert d-none" role="alert"></div>
+
+          <form id="subscriptionForm" novalidate>
+            <div class="row g-3">
+
+              <div class="col-md-6">
+                <label for="serviceName" class="form-label">Service name</label>
+                <input type="text" class="form-control" id="serviceName" placeholder="For example Netflix">
+                <div class="field-error" id="serviceNameError"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="category" class="form-label">Category</label>
+                <select class="form-select" id="category">
+                  <option value="">Select a category</option>
+                  <option>Entertainment</option>
+                  <option>Education</option>
+                  <option>Music</option>
+                  <option>Cloud Storage</option>
+                  <option>Software/Productivity</option>
+                  <option>Gaming</option>
+                  <option>Other</option>
+                </select>
+                <div class="field-error" id="categoryError"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="currency" class="form-label">Currency</label>
+                <select class="form-select" id="currency">
+                  <option value="INR" selected>INR – Indian Rupee</option>
+                  <option value="USD">USD – US Dollar</option>
+                  <option value="EUR">EUR – Euro</option>
+                  <option value="GBP">GBP – British Pound</option>
+                  <option value="AUD">AUD – Australian Dollar</option>
+                  <option value="CAD">CAD – Canadian Dollar</option>
+                  <option value="SGD">SGD – Singapore Dollar</option>
+                  <option value="AED">AED – UAE Dirham</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label for="amount" class="form-label" id="amountLabel">Amount</label>
+                <div class="input-group">
+                  <span class="input-group-text" id="currencySymbol">₹</span>
+                  <input type="number" class="form-control" id="amount" min="0" step="0.01" placeholder="0.00">
+                </div>
+                <div class="field-error" id="amountError"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="billingCycle" class="form-label">Billing cycle</label>
+                <select class="form-select" id="billingCycle">
+                  <option>Monthly</option>
+                  <option>Quarterly</option>
+                  <option>Yearly</option>
+                  <option>Custom</option>
+                </select>
+              </div>
+
+              <div class="col-md-6 d-none" id="customDaysBox">
+                <label for="customBillingDays" class="form-label">Charged every (days)</label>
+                <input type="number" class="form-control" id="customBillingDays" min="1" step="1" placeholder="For example 45">
+                <div class="field-error" id="customBillingDaysError"></div>
+              </div>
+
+              <!-- Shown for normal subscriptions, hidden for free trials -->
+              <div class="col-12" id="datesBox">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="startDate" class="form-label">Start date</label>
+                    <input type="date" class="form-control" id="startDate">
+                    <div class="field-error" id="startDateError"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="nextRenewalDate" class="form-label">Next renewal date <span class="text-muted fw-normal">(optional)</span></label>
+                    <input type="date" class="form-control" id="nextRenewalDate">
+                    <div class="form-hint" id="renewalHint"></div>
+                    <div class="field-error" id="nextRenewalDateError"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="status" class="form-label">Status</label>
+                <select class="form-select" id="status">
+                  <option>Active</option>
+                  <option>Paused</option>
+                  <option>Cancelled</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check form-switch trial-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" id="isFreeTrial">
+                  <label class="form-check-label" for="isFreeTrial">This is a free trial</label>
+                </div>
+              </div>
+
+              <!-- Shown only for free trials -->
+              <div class="col-12 d-none" id="trialBox">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="trialStartDate" class="form-label">Trial start date</label>
+                    <input type="date" class="form-control" id="trialStartDate">
+                    <div class="field-error" id="trialStartDateError"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="trialEndDate" class="form-label">Trial end date</label>
+                    <input type="date" class="form-control" id="trialEndDate">
+                    <div class="form-hint">You will be charged after this date unless you cancel.</div>
+                    <div class="field-error" id="trialEndDateError"></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <button type="submit" class="btn btn-primary px-4">Save subscription</button>
+              <a href="/dashboard.html" class="btn btn-outline-primary px-4">Cancel</a>
+            </div>
+          </form>
+
+        </div>
+      </main>
+      <!-- PAGE CONTENT ENDS HERE -->
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/subscription-form.js"></script>
+</body>
+</html>

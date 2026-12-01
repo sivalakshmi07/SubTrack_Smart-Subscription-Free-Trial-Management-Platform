@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free trials – SubTrack</title>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+</head>
+<body class="app-page" data-page="trials" data-title="Free trials">
+
+  <div class="app-shell">
+
+    <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="sidebar" aria-label="Main menu"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="topbar"></header>
+
+      <!-- PAGE CONTENT STARTS HERE -->
+      <main class="app-content">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <p class="mb-0 text-muted" id="trialSummary"></p>
+          <a href="/subscription-form.html?trial=1" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> Add free trial
+          </a>
+        </div>
+
+        <div id="actionMessage" class="alert alert-success d-none" role="alert"></div>
+
+        <!-- Active trials -->
+        <div class="row g-3" id="activeTrials"></div>
+        <div class="panel empty-note d-none" id="noActive">
+          You have no active free trials. Click "Add free trial" to track one.
+        </div>
+
+        <!-- Ended or cancelled -->
+        <h2 class="section-heading d-none" id="pastHeading">Ended or cancelled trials</h2>
+        <div class="row g-3" id="pastTrials"></div>
+
+      </main>
+      <!-- PAGE CONTENT ENDS HERE -->
+    </div>
+
+  </div>
+
+  <!-- Confirmation pop-up (used for both Convert and Cancel) -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" id="confirmText"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Go back</button>
+          <button type="button" class="btn btn-primary" id="confirmBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/trials.js"></script>
+</body>
+</html>

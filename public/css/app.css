@@ -305,3 +305,58 @@
   font-weight: 600;
   color: var(--primary-dark);
 }
+/* ---------- Subscriptions list ---------- */
+
+.sub-table thead th {
+  background: var(--green-200);
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--green-300);
+  padding: 12px 16px;
+  white-space: nowrap;
+}
+.sub-table tbody td {
+  padding: 14px 16px;
+  border-bottom-color: var(--green-200);
+}
+.sub-table tbody tr:hover {
+  background: var(--green-100);
+}
+.sub-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.status-active    { background: var(--green-300); color: var(--primary-dark); }
+.status-paused    { background: #fff1cc; color: #7a5a00; }
+.status-cancelled { background: #f1f1f1; color: #666; }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--primary-dark);
+  text-decoration: none;
+  cursor: pointer;
+}
+.icon-btn:hover {
+  background: var(--green-300);
+  color: var(--primary-dark);
+}
+.icon-btn-danger:hover {
+  background: #fde2e2;
+  color: #b42318;
+}

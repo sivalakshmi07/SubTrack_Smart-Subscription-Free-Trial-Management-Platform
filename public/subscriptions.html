@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My subscriptions – SubTrack</title>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+</head>
+<body class="app-page" data-page="subscriptions" data-title="My subscriptions">
+
+  <div class="app-shell">
+
+    <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="sidebar" aria-label="Main menu"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="topbar"></header>
+
+      <!-- PAGE CONTENT STARTS HERE -->
+      <main class="app-content">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <p class="mb-0 text-muted" id="totalLine"></p>
+          <a href="/subscription-form.html" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> Add subscription
+          </a>
+        </div>
+
+        <!-- Search and filters -->
+        <div class="panel mb-3">
+          <div class="row g-2">
+            <div class="col-lg-4">
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="search" class="form-control" id="searchBox" placeholder="Search by service name">
+              </div>
+            </div>
+            <div class="col-6 col-lg-2">
+              <select class="form-select" id="statusFilter" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option>Active</option>
+                <option>Paused</option>
+                <option>Cancelled</option>
+              </select>
+            </div>
+            <div class="col-6 col-lg-2">
+              <select class="form-select" id="categoryFilter" aria-label="Filter by category">
+                <option value="">All categories</option>
+                <option>Entertainment</option>
+                <option>Education</option>
+                <option>Music</option>
+                <option>Cloud Storage</option>
+                <option>Software/Productivity</option>
+                <option>Gaming</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="col-6 col-lg-2">
+              <select class="form-select" id="currencyFilter" aria-label="Filter by currency">
+                <option value="">All currencies</option>
+              </select>
+            </div>
+            <div class="col-6 col-lg-2">
+              <select class="form-select" id="sortBy" aria-label="Sort by">
+                <option value="renewal">Sort: Renewal date</option>
+                <option value="name">Sort: Name (A–Z)</option>
+                <option value="amount">Sort: Amount (high–low)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="panel p-0">
+          <div class="table-responsive">
+            <table class="table sub-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Billing</th>
+                  <th>Next renewal</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subRows"></tbody>
+            </table>
+          </div>
+          <div class="empty-note d-none" id="emptyNote">No subscriptions match your search.</div>
+        </div>
+
+      </main>
+      <!-- PAGE CONTENT ENDS HERE -->
+    </div>
+
+  </div>
+
+  <!-- Delete confirmation -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Delete subscription?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" id="deleteText"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Keep it</button>
+          <button type="button" class="btn btn-danger" id="confirmDelete">Yes, delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/subscriptions.js"></script>
+</body>
+</html>

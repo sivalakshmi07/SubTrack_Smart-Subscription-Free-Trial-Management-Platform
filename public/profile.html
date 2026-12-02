@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile – SubTrack</title>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+</head>
+<body class="app-page" data-page="profile" data-title="Profile">
+
+  <div class="app-shell">
+
+    <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="sidebar" aria-label="Main menu"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="topbar"></header>
+
+      <!-- PAGE CONTENT STARTS HERE -->
+      <main class="app-content">
+
+        <!-- 1. Account details -->
+        <section class="panel form-panel mb-3">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="profile-avatar" id="profileAvatar"></div>
+            <div>
+              <div class="panel-title mb-0" id="profileName"></div>
+              <div class="row-sub" id="profileEmail"></div>
+            </div>
+          </div>
+
+          <div id="accountMessage" class="alert alert-success d-none" role="alert"></div>
+
+          <form id="accountForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="name" class="form-label">Full name</label>
+                <input type="text" class="form-control" id="name" autocomplete="name">
+                <div class="field-error" id="nameError"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" readonly>
+                <div class="form-hint">Your email is your login ID and cannot be changed here.</div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3 px-4">Save details</button>
+          </form>
+        </section>
+
+        <!-- 2. Change password -->
+        <section class="panel form-panel mb-3">
+          <div class="panel-title">Change password</div>
+
+          <div id="passwordMessage" class="alert alert-success d-none" role="alert"></div>
+
+          <form id="passwordForm" novalidate>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label for="currentPassword" class="form-label">Current password</label>
+                <input type="password" class="form-control" id="currentPassword" autocomplete="current-password">
+                <div class="field-error" id="currentPasswordError"></div>
+              </div>
+              <div class="col-md-6 d-none d-md-block"></div>
+              <div class="col-md-6">
+                <label for="newPassword" class="form-label">New password</label>
+                <input type="password" class="form-control" id="newPassword" autocomplete="new-password">
+                <div class="form-hint">At least 8 characters, with a letter and a number.</div>
+                <div class="field-error" id="newPasswordError"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="confirmPassword" class="form-label">Confirm new password</label>
+                <input type="password" class="form-control" id="confirmPassword" autocomplete="new-password">
+                <div class="field-error" id="confirmPasswordError"></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3 px-4">Change password</button>
+          </form>
+        </section>
+
+        <!-- 3. Preferences -->
+        <section class="panel form-panel mb-3">
+          <div class="panel-title">Preferences</div>
+
+          <div id="prefMessage" class="alert alert-success d-none" role="alert"></div>
+
+          <form id="prefForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="defaultCurrency" class="form-label">Default currency</label>
+                <select class="form-select" id="defaultCurrency">
+                  <option value="INR">INR – Indian Rupee</option>
+                  <option value="USD">USD – US Dollar</option>
+                  <option value="EUR">EUR – Euro</option>
+                  <option value="GBP">GBP – British Pound</option>
+                  <option value="AUD">AUD – Australian Dollar</option>
+                  <option value="CAD">CAD – Canadian Dollar</option>
+                  <option value="SGD">SGD – Singapore Dollar</option>
+                  <option value="AED">AED – UAE Dirham</option>
+                </select>
+                <div class="form-hint">Pre-selected when you add a new subscription.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="spendingLimit" class="form-label">Monthly spending limit (INR)</label>
+                <div class="input-group">
+                  <span class="input-group-text">₹</span>
+                  <input type="number" class="form-control" id="spendingLimit" min="1" step="1">
+                </div>
+                <div class="form-hint">You get a suggestion when you reach 80% of this.</div>
+                <div class="field-error" id="spendingLimitError"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="unusedDays" class="form-label">Flag as unused after (days)</label>
+                <input type="number" class="form-control" id="unusedDays" min="1" max="365" step="1">
+                <div class="field-error" id="unusedDaysError"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="trialDays" class="form-label">Warn before a trial ends (days)</label>
+                <input type="number" class="form-control" id="trialDays" min="1" max="30" step="1">
+                <div class="field-error" id="trialDaysError"></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3 px-4">Save preferences</button>
+          </form>
+        </section>
+
+        <!-- 4. Reminders -->
+        <section class="panel form-panel mb-3">
+          <div class="panel-title">Reminders</div>
+
+          <div id="reminderMessage" class="alert alert-success d-none" role="alert"></div>
+
+          <form id="reminderForm" novalidate>
+            <div class="form-check form-switch trial-switch mb-3">
+              <input class="form-check-input" type="checkbox" role="switch" id="emailReminders">
+              <label class="form-check-label" for="emailReminders">Also send reminders by email</label>
+            </div>
+
+            <div class="form-label">Remind me before a renewal</div>
+            <div class="d-flex flex-wrap gap-4">
+              <div class="form-check">
+                <input class="form-check-input renewal-day" type="checkbox" id="day7" value="7">
+                <label class="form-check-label" for="day7">7 days before</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input renewal-day" type="checkbox" id="day3" value="3">
+                <label class="form-check-label" for="day3">3 days before</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input renewal-day" type="checkbox" id="day1" value="1">
+                <label class="form-check-label" for="day1">1 day before</label>
+              </div>
+            </div>
+            <div class="field-error" id="renewalDaysError"></div>
+
+            <button type="submit" class="btn btn-primary mt-3 px-4">Save reminders</button>
+          </form>
+        </section>
+
+        <!-- 5. Danger zone -->
+        <section class="panel form-panel danger-panel mb-3">
+          <div class="panel-title text-danger">Delete account</div>
+          <p class="mb-3">This permanently removes your account and all your data. It cannot be undone.</p>
+          <button type="button" class="btn btn-outline-danger" id="openDelete">
+            <i class="bi bi-trash me-1"></i> Delete my account
+          </button>
+        </section>
+
+      </main>
+      <!-- PAGE CONTENT ENDS HERE -->
+    </div>
+
+  </div>
+
+  <!-- Delete confirmation -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Delete your account?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>All your subscriptions, reminders and usage records will be deleted. To confirm, type <strong>DELETE</strong> below.</p>
+          <input type="text" class="form-control" id="deleteConfirmText" autocomplete="off" placeholder="DELETE">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Keep my account</button>
+          <button type="button" class="btn btn-danger" id="confirmDelete" disabled>Delete account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

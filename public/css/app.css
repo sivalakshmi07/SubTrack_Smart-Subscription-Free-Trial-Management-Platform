@@ -706,3 +706,27 @@
     break-inside: avoid;
   }
 }
+
+/* ---------- Profile ---------- */
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+input[readonly].form-control {
+  background: var(--green-100);
+  color: #5f7355;
+}
+
+.danger-panel {
+  border-color: #f0c4c4;
+}

@@ -567,3 +567,33 @@
 .usage-row:hover {
   background: var(--green-100);
 }
+
+/* ---------- Smart insights ---------- */
+
+.insight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid var(--green-300);
+  border-left: 5px solid var(--primary);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+.insight-card.insight-warning { border-left-color: #e0a400; }
+.insight-card.insight-urgent  { border-left-color: #d64545; }
+
+.insight-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.rules-list {
+  padding-left: 1.1rem;
+  color: #3d4f33;
+  font-size: 0.92rem;
+}
+.rules-list li {
+  margin-bottom: 4px;
+}

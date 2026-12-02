@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports – SubTrack</title>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+</head>
+<body class="app-page" data-page="reports" data-title="Reports">
+
+  <div class="app-shell">
+
+    <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="sidebar" aria-label="Main menu"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="topbar"></header>
+
+      <!-- PAGE CONTENT STARTS HERE -->
+      <main class="app-content">
+
+        <!-- Only visible when printing -->
+        <h1 class="print-title d-none d-print-block" id="printTitle"></h1>
+
+        <!-- Controls -->
+        <div class="panel mb-3 no-print">
+          <div class="row g-2 align-items-end">
+            <div class="col-sm-6 col-lg-3">
+              <label for="monthSelect" class="form-label">Month</label>
+              <select class="form-select" id="monthSelect"></select>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+              <label for="currencySelect" class="form-label">Currency</label>
+              <select class="form-select" id="currencySelect"></select>
+            </div>
+            <div class="col-lg-7 d-flex flex-wrap gap-2 justify-content-lg-end">
+              <button type="button" class="btn btn-primary" id="downloadMonth">
+                <i class="bi bi-download me-1"></i> Download this month (CSV)
+              </button>
+              <button type="button" class="btn btn-outline-primary" id="downloadAll">
+                <i class="bi bi-file-earmark-spreadsheet me-1"></i> All charges (CSV)
+              </button>
+              <button type="button" class="btn btn-outline-primary" id="printBtn">
+                <i class="bi bi-printer me-1"></i> Print / Save as PDF
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary cards -->
+        <div class="row g-3 mb-3" id="reportStats"></div>
+
+        <div class="row g-3">
+          <!-- Charges table -->
+          <div class="col-lg-8">
+            <div class="panel p-0 h-100">
+              <div class="p-3 pb-2 panel-title mb-0">Charges</div>
+              <div class="table-responsive">
+                <table class="table sub-table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Service</th>
+                      <th>Category</th>
+                      <th class="text-end">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="chargeRows"></tbody>
+                  <tfoot id="chargeTotal"></tfoot>
+                </table>
+              </div>
+              <div class="empty-note d-none" id="noCharges">No charges in this month for this currency.</div>
+            </div>
+          </div>
+
+          <!-- Category breakdown -->
+          <div class="col-lg-4">
+            <div class="panel h-100">
+              <div class="panel-title">By category</div>
+              <div id="categoryBars"></div>
+              <div class="empty-note d-none" id="noCategories">Nothing to show.</div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+      <!-- PAGE CONTENT ENDS HERE -->
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

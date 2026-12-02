@@ -653,3 +653,56 @@
   font-size: 0.72rem;
   font-weight: 700;
 }
+
+/* ---------- Reports ---------- */
+
+.sub-table tfoot .total-row td {
+  background: var(--green-100);
+  border-top: 2px solid var(--green-300);
+  padding: 14px 16px;
+}
+
+.cat-row {
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+.cat-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--green-200);
+  margin-top: 5px;
+}
+.cat-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+.print-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 16px;
+}
+
+/* When printing: hide the menu, top bar and buttons */
+@media print {
+  .app-sidebar,
+  .app-topbar,
+  .no-print {
+    display: none !important;
+  }
+  .app-main {
+    margin: 0 !important;
+  }
+  .app-content {
+    padding: 0 !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .panel,
+  .stat-card {
+    break-inside: avoid;
+  }
+}

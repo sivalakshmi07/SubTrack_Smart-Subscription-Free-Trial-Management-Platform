@@ -1,4 +1,6 @@
 // Usage tracking page: log usage, show last used / uses / cost per use, flag unused ones.
+// Answers to the dashboard questions ("Have you used X in the last 7 days?") are read
+// from UsageStore (usage-store.js).
 // SAMPLE data will be replaced by backend data later
 // (GET /api/subscriptions, GET and POST /api/usage).
 
@@ -54,6 +56,7 @@ function monthlyEquivalent(sub) {
 }
 
 const UNUSED_DAYS = 30; // SRS default: flag after 30 days without use
+const ASK_WINDOW = 7;   // the dashboard asks about the last 7 days
 
 // ---------- Sample data ----------
 
@@ -76,27 +79,58 @@ const SAMPLE_USE_DAYS = {
   6: [2, 9, 13, 18, 25]
 };
 
-let usageRecords = [];
-let nextId = 1;
+// Every record has a text id, a running "order" number, and a "source":
+// sample (built in), manual (logged with the form), check (dashboard answer)
+let order = 0;
+let usageRecords = [];  // times the user used a service
+let noChecks = [];      // answers "No, not used in the last 7 days"
+
 Object.keys(SAMPLE_USE_DAYS).forEach((subId) => {
   SAMPLE_USE_DAYS[subId].forEach((d) => {
-    usageRecords.push({ id: nextId++, subId: Number(subId), date: addDays(-d), note: '' });
+    order += 1;
+    usageRecords.push({ id: 's' + order, order: order, subId: Number(subId), date: addDays(-d), note: '', source: 'sample' });
   });
+});
+
+// Add the answers saved from the dashboard pop-ups
+UsageStore.load().forEach((check) => {
+  if (!subscriptions.some((s) => s.id === check.subId)) return;
+  order += 1;
+  if (check.answer === 'yes') {
+    usageRecords.push({
+      id: 'c' + check.id, order: order, subId: check.subId, date: check.date,
+      note: 'Confirmed on the dashboard', source: 'check', checkId: check.id
+    });
+  } else {
+    noChecks.push({ id: 'c' + check.id, order: order, subId: check.subId, date: check.date, source: 'check', checkId: check.id });
+  }
 });
 
 // ---------- Calculations ----------
 
 function summarise(sub) {
-  const records = usageRecords.filter((r) => r.subId === sub.id);
-  const ages = records.map((r) => daysAgo(r.date));
+  // Newest "No" answer for this subscription, as days ago (null if there is none)
+  const noAges = noChecks.filter((c) => c.subId === sub.id).map((c) => daysAgo(c.date));
+  const lastNoAge = noAges.length ? Math.min(...noAges) : null;
+
+  let ages = usageRecords.filter((r) => r.subId === sub.id).map((r) => daysAgo(r.date));
+
+  // "No" means no use in the 7 days up to that answer, so ignore uses inside that window
+  if (lastNoAge !== null) {
+    ages = ages.filter((a) => a < lastNoAge || a >= lastNoAge + ASK_WINDOW);
+  }
+
   const sinceLast = ages.length ? Math.min(...ages) : null;
   const uses30 = ages.filter((a) => a >= 0 && a <= 30).length;
+
+  // Show the note only when the "No" is the latest news (no use after it)
+  const confirmedNo = lastNoAge !== null && !(sinceLast !== null && sinceLast < lastNoAge);
 
   let status = 'In use';
   if (sinceLast === null || sinceLast >= UNUSED_DAYS) status = 'Unused';
   else if (uses30 <= 1) status = 'Rarely used';
 
-  return { sub, sinceLast, uses30, status };
+  return { sub, sinceLast, uses30, status, confirmedNo, lastNoAge };
 }
 
 // ---------- Draw the page ----------
@@ -115,12 +149,15 @@ function renderSummary() {
     const lastUsed = r.sinceLast === null
       ? '<span class="text-muted">Never logged</span>'
       : agoText(r.sinceLast);
+    const noteLine = r.confirmedNo
+      ? '<div class="row-sub">Said not used in 7 days · ' + agoText(r.lastNoAge).toLowerCase() + '</div>'
+      : '';
 
     return `
       <tr>
         <td><div class="row-title">${escapeHtml(r.sub.serviceName)}</div>
             <div class="row-sub">${money(monthly, r.sub.currency)} / month</div></td>
-        <td>${lastUsed}</td>
+        <td>${lastUsed}${noteLine}</td>
         <td class="fw-semibold">${r.uses30}</td>
         <td>${costPerUse}</td>
         <td><span class="${r.status === 'In use' ? 'status-pill' : 'days-badge'} ${STATUS_CLASS[r.status]}">${r.status}</span></td>
@@ -137,15 +174,25 @@ function renderSummary() {
 }
 
 function renderRecent() {
-  const recent = [...usageRecords].sort((a, b) => parseDate(b.date) - parseDate(a.date) || b.id - a.id).slice(0, 8);
+  // Uses and "No" answers together, newest first
+  const entries = [
+    ...usageRecords.map((r) => ({ ...r, kind: 'used' })),
+    ...noChecks.map((c) => ({ ...c, kind: 'no', note: '' }))
+  ]
+    .filter((r) => subscriptions.some((s) => s.id === r.subId))
+    .sort((a, b) => parseDate(b.date) - parseDate(a.date) || b.order - a.order)
+    .slice(0, 8);
 
-  byId('recentList').innerHTML = recent.map((r) => {
+  byId('recentList').innerHTML = entries.map((r) => {
     const sub = subscriptions.find((s) => s.id === r.subId);
+    const detail = r.kind === 'no'
+      ? '<span class="row-sub"> · Not used in the last 7 days</span>'
+      : (r.note ? '<span class="row-sub"> · ' + escapeHtml(r.note) + '</span>' : '');
+
     return `
-      <div class="usage-row">
+      <div class="usage-row ${r.kind === 'no' ? 'usage-row-no' : ''}">
         <div>
-          <span class="row-title">${escapeHtml(sub.serviceName)}</span>
-          ${r.note ? '<span class="row-sub"> · ' + escapeHtml(r.note) + '</span>' : ''}
+          <span class="row-title">${escapeHtml(sub.serviceName)}</span>${detail}
           <div class="row-sub">${formatLong(r.date)} · ${agoText(daysAgo(r.date))}</div>
         </div>
         <button type="button" class="icon-btn icon-btn-danger" data-delete="${r.id}" title="Delete" aria-label="Delete usage record">
@@ -154,7 +201,7 @@ function renderRecent() {
       </div>`;
   }).join('');
 
-  byId('recentEmpty').classList.toggle('d-none', recent.length > 0);
+  byId('recentEmpty').classList.toggle('d-none', entries.length > 0);
 }
 
 function render() {
@@ -189,7 +236,8 @@ byId('usageForm').addEventListener('submit', (event) => {
 
   // Backend will be connected here later (POST /api/usage)
   const sub = subscriptions.find((s) => s.id === Number(byId('usageSub').value));
-  usageRecords.push({ id: nextId++, subId: sub.id, date: date, note: byId('usageNote').value.trim() });
+  order += 1;
+  usageRecords.push({ id: 'm' + order, order: order, subId: sub.id, date: date, note: byId('usageNote').value.trim(), source: 'manual' });
 
   byId('usageMessage').textContent = 'Logged usage of ' + sub.serviceName + '.';
   byId('usageMessage').classList.remove('d-none');
@@ -197,11 +245,17 @@ byId('usageForm').addEventListener('submit', (event) => {
   render();
 });
 
-// Delete one usage record (event delegation)
+// Delete one usage record or answer (event delegation)
 byId('recentList').addEventListener('click', (event) => {
   const button = event.target.closest('[data-delete]');
   if (!button) return;
-  usageRecords = usageRecords.filter((r) => r.id !== Number(button.dataset.delete));
+
+  const id = button.dataset.delete;
+  const record = usageRecords.find((r) => r.id === id) || noChecks.find((c) => c.id === id);
+  if (record && record.source === 'check') UsageStore.remove(record.checkId); // also remove it from storage
+
+  usageRecords = usageRecords.filter((r) => r.id !== id);
+  noChecks = noChecks.filter((c) => c.id !== id);
   render();
 });
 

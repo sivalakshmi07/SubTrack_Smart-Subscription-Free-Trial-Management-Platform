@@ -211,6 +211,7 @@ function renderCategoryChart() {
       plugins: { legend: { position: 'bottom' } }
     }
   });
+  
 }
 
 renderGreeting();

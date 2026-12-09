@@ -730,3 +730,83 @@ input[readonly].form-control {
 .danger-panel {
   border-color: #f0c4c4;
 }
+
+/* ---------- Dashboard usage pop-up ---------- */
+
+.usage-popup {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 320px;
+  max-width: calc(100vw - 40px);
+  background: #fff;
+  border: 1px solid var(--green-300);
+  border-left: 5px solid var(--primary);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 10px 30px rgba(34, 48, 20, 0.18);
+  z-index: 1060;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.usage-popup.show {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.usage-popup-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.usage-popup-text {
+  margin: 0 0 12px;
+  color: var(--text-dark);
+}
+.usage-popup-actions {
+  display: flex;
+  gap: 8px;
+}
+.usage-popup-actions .btn {
+  min-width: 70px;
+}
+.usage-popup-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  border: 0;
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #7a8b6f;
+  cursor: pointer;
+}
+.usage-popup-close:hover {
+  color: var(--primary-dark);
+}
+.usage-popup-link {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.usage-row-no .row-title {
+  color: #6b7d60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .usage-popup {
+    transition: none;
+  }
+}
+
+@media print {
+  .usage-popup {
+    display: none !important;
+  }
+}

@@ -36,7 +36,7 @@ function buildSidebar(activeKey) {
   document.getElementById('sidebar').innerHTML = `
     <div class="sidebar-inner">
       <div class="sidebar-head">
-        <a href="/dashboard.html"><img src="/images/logo-full.svg" alt="SubTrack" height="38"></a>
+        <a href="/" title="Go to home page"><img src="/images/logo-full.svg" alt="SubTrack" height="38"></a>
         <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
       </div>
       <nav class="side-nav">${links}</nav>

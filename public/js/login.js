@@ -43,6 +43,13 @@ document.querySelectorAll('.toggle-password').forEach((button) => {
 form.addEventListener('submit', (event) => {
   event.preventDefault(); // stop the page from reloading
 
+  // Admin sign-in (frontend demo only; the real check will be on the server)
+if (emailInput.value.trim().toLowerCase() === 'admin' && passwordInput.value === 'admin@23') {
+  sessionStorage.setItem('subtrack_role', 'admin');
+  window.location.href = '/admin-dashboard.html';
+  return;
+}
+
   const emailError = checkEmail();
   const passwordError = checkPassword();
   setError(emailInput, emailError);

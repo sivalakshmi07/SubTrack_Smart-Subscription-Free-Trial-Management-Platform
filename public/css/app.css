@@ -810,3 +810,55 @@ input[readonly].form-control {
     display: none !important;
   }
 }
+
+/* ---------- Admin ---------- */
+
+.admin-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--primary-dark);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mini-avatar {
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--green-300);
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-blocked {
+  background: #fde2e2;
+  color: #b42318;
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+.detail-list dt {
+  font-weight: 600;
+  color: #5f7355;
+}
+.detail-list dd {
+  margin: 0;
+}

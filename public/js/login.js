@@ -4,6 +4,12 @@ const form = document.getElementById('loginForm');
 const emailInput = document.getElementById('email');   // this box takes a username OR an email
 const passwordInput = document.getElementById('password');
 const formMessage = document.getElementById('formMessage');
+// Coming from the register page: show a welcome message
+if (new URLSearchParams(window.location.search).get('registered') === '1') {
+  formMessage.className = 'alert alert-success';
+  formMessage.textContent = 'Account created! Please log in.';
+}
+
 
 // Show or hide an error under a field
 function setError(input, message) {
@@ -12,21 +18,17 @@ function setError(input, message) {
   input.classList.toggle('is-invalid', message !== '');
 }
 
-// Accepts either a username or an email address. Returns an error message, or '' when fine.
+// Accepts a username or an email address. Returns an error message, or '' when fine.
 function checkIdentifier() {
   const value = emailInput.value.trim();
   if (value === '') return 'Username or email is required.';
 
-  if (value.includes('@')) {
-    // it looks like an email, so it must be a proper one
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Please enter a valid email address.';
-    return '';
+  // if it contains @ it is meant to be an email, so it must be a proper one
+  if (value.includes('@') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    return 'Please enter a valid email address.';
   }
 
-  // otherwise it is treated as a username
-  if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) {
-    return 'A username has 3 to 20 letters, numbers or underscores.';
-  }
+  // anything else is treated as a username
   return '';
 }
 

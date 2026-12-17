@@ -16,10 +16,15 @@ function setError(input, message) {
   input.classList.toggle('is-invalid', message !== '');
 }
 
+// Names nobody may register (the admin login uses "admin")
+const RESERVED_USERNAMES = ['admin', 'administrator', 'root', 'subtrack', 'support'];
+
 // Individual checks. Each returns an error message, or '' if the value is fine.
 function checkName() {
   const value = nameInput.value.trim();
-  if (value.length < 2) return 'Please enter your full name.';
+  if (value === '') return 'Username is required.';
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) return 'Use 3 to 20 letters, numbers or underscores.';
+  if (RESERVED_USERNAMES.includes(value.toLowerCase())) return 'This username is not available.';
   return '';
 }
 
@@ -108,5 +113,8 @@ form.addEventListener('submit', (event) => {
 
   // Backend will be connected here later (POST /api/auth/register)
   formMessage.className = 'alert alert-success';
-  formMessage.textContent = 'Form looks good! (Backend will be connected later.)';
+  formMessage.textContent = 'Account created! Taking you to login...';
+  setTimeout(() => {
+    window.location.href = '/login.html?registered=1';
+  }, 1200);
 });

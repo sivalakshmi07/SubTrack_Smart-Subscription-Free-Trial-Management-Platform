@@ -59,7 +59,6 @@ let users = [
   { id: 5,  name: 'Meera Iyer',      email: 'meera.iyer@example.com',      joined: addDays(-38),  lastLogin: addDays(-5),  subscriptions: 5, trials: 1, spend: { INR: 2310, USD: 9.99 },     status: 'Active' },
   { id: 6,  name: 'Arjun Pillai',    email: 'arjun.pillai@example.com',    joined: addDays(-52),  lastLogin: addDays(-12), subscriptions: 2, trials: 0, spend: { INR: 598 },                 status: 'Active' },
   { id: 7,  name: 'Sneha Varma',     email: 'sneha.varma@example.com',     joined: addDays(-71),  lastLogin: addDays(-1),  subscriptions: 7, trials: 2, spend: { INR: 3120, USD: 22 },       status: 'Active' },
-  { id: 8,  name: 'Kiran Das',       email: 'kiran.das@example.com',       joined: addDays(-96),  lastLogin: addDays(-60), subscriptions: 1, trials: 0, spend: { INR: 199 },                 status: 'Blocked' },
   { id: 9,  name: 'Anjali Raj',      email: 'anjali.raj@example.com',      joined: addDays(-120), lastLogin: addDays(-3),  subscriptions: 4, trials: 1, spend: { INR: 1450 },                status: 'Active' },
   { id: 10, name: 'Vishnu Nambiar',  email: 'vishnu.nambiar@example.com',  joined: addDays(-14),  lastLogin: addDays(0),   subscriptions: 3, trials: 0, spend: { INR: 960 },                 status: 'Active' },
   { id: 11, name: 'Fathima Noor',    email: 'fathima.noor@example.com',    joined: addDays(-160), lastLogin: addDays(-8),  subscriptions: 6, trials: 0, spend: { INR: 2780, USD: 14 },       status: 'Active' },

@@ -33,23 +33,16 @@
         <p class="text-muted mb-3" id="userCount"></p>
         <div id="adminMessage" class="alert alert-success d-none" role="alert"></div>
 
-        <!-- Search and filters -->
+        <!-- Search and sort -->
         <div class="panel mb-3">
           <div class="row g-2">
-            <div class="col-lg-6">
+            <div class="col-lg-8">
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-search"></i></span>
                 <input type="search" class="form-control" id="userSearch" placeholder="Search by name or email">
               </div>
             </div>
-            <div class="col-6 col-lg-3">
-              <select class="form-select" id="statusFilter" aria-label="Filter by status">
-                <option value="">All users</option>
-                <option>Active</option>
-                <option>Blocked</option>
-              </select>
-            </div>
-            <div class="col-6 col-lg-3">
+            <div class="col-lg-4">
               <select class="form-select" id="userSort" aria-label="Sort users">
                 <option value="newest">Sort: Newest first</option>
                 <option value="name">Sort: Name (A–Z)</option>
@@ -69,7 +62,6 @@
                   <th>Joined</th>
                   <th>Last login</th>
                   <th>Subscriptions</th>
-                  <th>Status</th>
                   <th class="text-end">Actions</th>
                 </tr>
               </thead>
@@ -102,11 +94,10 @@
             </div>
           </div>
           <dl class="detail-list" id="detailList"></dl>
-          <p class="form-hint mb-0">Blocked users cannot log in. Passwords are never shown to anyone, including the admin.</p>
+          <p class="form-hint mb-0">Passwords are never shown to anyone, including the admin.</p>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary" id="detailBlockBtn"></button>
         </div>
       </div>
     </div>

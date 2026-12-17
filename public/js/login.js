@@ -1,7 +1,7 @@
 // Login page: client-side checks only (backend connection comes later)
 
 const form = document.getElementById('loginForm');
-const emailInput = document.getElementById('email');
+const emailInput = document.getElementById('email');   // this box takes a username OR an email
 const passwordInput = document.getElementById('password');
 const formMessage = document.getElementById('formMessage');
 
@@ -12,11 +12,21 @@ function setError(input, message) {
   input.classList.toggle('is-invalid', message !== '');
 }
 
-function checkEmail() {
+// Accepts either a username or an email address. Returns an error message, or '' when fine.
+function checkIdentifier() {
   const value = emailInput.value.trim();
-  const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (value === '') return 'Email is required.';
-  if (!pattern.test(value)) return 'Please enter a valid email address.';
+  if (value === '') return 'Username or email is required.';
+
+  if (value.includes('@')) {
+    // it looks like an email, so it must be a proper one
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Please enter a valid email address.';
+    return '';
+  }
+
+  // otherwise it is treated as a username
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) {
+    return 'A username has 3 to 20 letters, numbers or underscores.';
+  }
   return '';
 }
 
@@ -25,8 +35,8 @@ function checkPassword() {
   return '';
 }
 
-// Clear the error as soon as the user starts fixing a field
-emailInput.addEventListener('input', () => setError(emailInput, checkEmail()));
+// Check a field as the user types
+emailInput.addEventListener('input', () => setError(emailInput, checkIdentifier()));
 passwordInput.addEventListener('input', () => setError(passwordInput, checkPassword()));
 
 // Show / Hide password button
@@ -44,18 +54,18 @@ form.addEventListener('submit', (event) => {
   event.preventDefault(); // stop the page from reloading
 
   // Admin sign-in (frontend demo only; the real check will be on the server)
-if (emailInput.value.trim().toLowerCase() === 'admin' && passwordInput.value === 'admin@23') {
-  sessionStorage.setItem('subtrack_role', 'admin');
-  window.location.href = '/admin-dashboard.html';
-  return;
-}
+  if (emailInput.value.trim().toLowerCase() === 'admin' && passwordInput.value === 'admin@23') {
+    sessionStorage.setItem('subtrack_role', 'admin');
+    window.location.href = '/admin-dashboard.html';
+    return;
+  }
 
-  const emailError = checkEmail();
+  const identifierError = checkIdentifier();
   const passwordError = checkPassword();
-  setError(emailInput, emailError);
+  setError(emailInput, identifierError);
   setError(passwordInput, passwordError);
 
-  if (emailError !== '' || passwordError !== '') {
+  if (identifierError !== '' || passwordError !== '') {
     formMessage.className = 'alert d-none';
     return;
   }

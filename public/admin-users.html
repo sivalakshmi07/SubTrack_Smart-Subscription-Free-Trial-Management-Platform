@@ -30,7 +30,12 @@
       <!-- PAGE CONTENT STARTS HERE -->
       <main class="app-content">
 
-        <p class="text-muted mb-3" id="userCount"></p>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <p class="text-muted mb-0" id="userCount"></p>
+  <button type="button" class="btn btn-primary" id="downloadUsers">
+    <i class="bi bi-download me-1"></i> Download CSV
+  </button>
+</div>
         <div id="adminMessage" class="alert alert-success d-none" role="alert"></div>
 
         <!-- Search and sort -->

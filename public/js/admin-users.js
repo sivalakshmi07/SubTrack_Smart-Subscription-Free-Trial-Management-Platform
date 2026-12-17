@@ -118,3 +118,45 @@ byId('confirmDeleteUser').addEventListener('click', () => {
 });
 
 render();
+// ---------- CSV download ----------
+
+// A text cell: wrapped in quotes, and a leading = + - @ is neutralised so Excel cannot run it as a formula
+function csvCell(value) {
+  let text = String(value);
+  if (/^[=+\-@]/.test(text)) text = "'" + text;
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+
+byId('downloadUsers').addEventListener('click', () => {
+  // Backend will be connected here later (GET /api/admin/users/export, admin only)
+  const list = getVisible();   // the users currently shown (search and sort applied)
+  if (list.length === 0) {
+    showMessage('There are no users to download.');
+    return;
+  }
+
+  // One spending column for each currency that appears
+  const currencies = [...new Set(list.flatMap((u) => Object.keys(u.spend)))].sort();
+  const header = ['Name', 'Email', 'Joined', 'Last login', 'Subscriptions', 'Free trials']
+    .concat(currencies.map((c) => 'Monthly spend (' + c + ')'));
+
+  const lines = [header.join(',')];
+  list.forEach((u) => {
+    const row = [csvCell(u.name), csvCell(u.email), u.joined, u.lastLogin || '', u.subscriptions, u.trials]
+      .concat(currencies.map((c) => (u.spend[c] !== undefined ? u.spend[c].toFixed(2) : '')));
+    lines.push(row.join(','));
+  });
+
+  // The BOM at the start helps Excel read the file correctly
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'subtrack-users-' + addDays(0) + '.csv';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+
+  showMessage('Downloaded ' + list.length + ' user' + (list.length === 1 ? '' : 's') + '.');
+}); 
